@@ -2,6 +2,10 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 
+## Unreleased
+### Fixed
+- Throw the documented exceptions when gettext is unavailable.
+
 ## [0.2.0] - 2016-11-12
 ### Added
 - Added `InstantiatorTrait` that lets you instantiate a class through its constructor.

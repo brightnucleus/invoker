@@ -42,7 +42,9 @@ trait MethodInvokerTrait
     {
 
         if (! $method || ! is_string($method) || '' === $method) {
-            throw new InvalidArgumentException(_('Missing valid method to invoke.'));
+            throw new InvalidArgumentException(
+                Message::gettext('Missing valid method to invoke.')
+            );
         }
 
         try {
@@ -56,7 +58,7 @@ trait MethodInvokerTrait
         } catch (Exception $exception) {
             throw new InvalidArgumentException(
                 sprintf(
-                    _('Failed to invoke method "%1$s" of class "%2$s". Reason: %3$s'),
+                    Message::gettext('Failed to invoke method "%1$s" of class "%2$s". Reason: %3$s'),
                     $method,
                     get_class($object),
                     $exception->getMessage()

@@ -16,7 +16,13 @@ composer require brightnucleus/invoker
 
 ## Usage
 
-> TODO
+Pass arguments by parameter name. Functions, methods and constructors ignore
+numeric keys and unknown names. Omitting an optional parameter uses its
+default. Passing an explicit `null` overrides that default. A missing required
+argument raises `BrightNucleus\Exception\InvalidArgumentException`.
+
+Gettext is optional. Invoker uses `_()` to translate exception messages when
+available and otherwise uses the original English messages.
 
 ## Contributing
 

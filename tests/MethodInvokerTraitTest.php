@@ -65,9 +65,13 @@ class MethodInvokerTraitTest extends TestCase
      *
      * @return array
      */
-    public function provideTestInvokeMethodData()
+    public static function provideTestInvokeMethodData()
     {
         return [
+            'numeric entries do not override names or defaults' => [
+                ['ignored', 'argB' => 'valB', 'argA' => 'valA', 2 => 'ignored'],
+                ['argA' => 'valA', 'argB' => 'valB', 'argC' => null],
+            ],
             [
                 ['argA' => 'valA', 'argB' => 'valB', 'argC' => 'valC'],
                 ['argA' => 'valA', 'argB' => 'valB', 'argC' => 'valC'],
@@ -157,5 +161,11 @@ class MethodInvokerTraitTest extends TestCase
             'Failed to invoke method "dumpMethod" of class "BrightNucleus\Invoker\Tests\MethodInvokerTraitTest".'
         );
         $this->invokeMethod($this, 'dumpMethod', $array);
+    }
+
+    public function testPositionalValuesDoNotSupplyRequiredArguments(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->invokeMethod($this, 'dumpMethod', ['a', 'b']);
     }
 }

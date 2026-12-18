@@ -19,6 +19,9 @@
     "php": ">=8.0",
     "brightnucleus/exceptions": ">=0.4"
   },
+  "suggest": {
+    "ext-gettext": "Translates exception messages when a catalog is configured."
+  },
   "autoload": {
     "psr-4": {
       "BrightNucleus\\Invoker\\": "src/"

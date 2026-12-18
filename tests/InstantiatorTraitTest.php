@@ -48,9 +48,13 @@ class InstantiatorTraitTest extends TestCase
      *
      * @return array
      */
-    public function provideTestInstantiateClassMethodData()
+    public static function provideTestInstantiateClassMethodData()
     {
         return [
+            'numeric entries do not override names or defaults' => [
+                ['ignored', 'argB' => 'valB', 'argA' => 'valA', 2 => 'ignored'],
+                ['argA' => 'valA', 'argB' => 'valB', 'argC' => null],
+            ],
             [
                 ['argA' => 'valA', 'argB' => 'valB', 'argC' => 'valC'],
                 ['argA' => 'valA', 'argB' => 'valB', 'argC' => 'valC'],
@@ -97,5 +101,11 @@ class InstantiatorTraitTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Failed to instantiate class "BrightNucleus\Invoker\Tests\Fixtures\TestClass"');
         $this->instantiateClass(Fixtures\TestClass::class, $array);
+    }
+
+    public function testPositionalValuesDoNotSupplyRequiredArguments(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->instantiateClass(Fixtures\TestClass::class, ['a', 'b']);
     }
 }

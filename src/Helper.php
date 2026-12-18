@@ -43,7 +43,7 @@ class Helper
             if (! $param instanceof ReflectionParameter) {
                 throw new RuntimeException(
                     sprintf(
-                        _('Parameter %1$s is not an instance of ReflectionParameter.'),
+                        Message::gettext('Parameter %1$s is not an instance of ReflectionParameter.'),
                         $param
                     )
                 );

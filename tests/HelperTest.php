@@ -11,6 +11,7 @@
 
 namespace BrightNucleus\Invoker\Tests;
 
+use BrightNucleus\Exception\RuntimeException;
 use BrightNucleus\Invoker\Helper;
 use ReflectionException;
 use ReflectionFunction;
@@ -65,7 +66,7 @@ class HelperTest extends TestCase
      *
      * @return array
      */
-    public function provideTestParseParamsData()
+    public static function provideTestParseParamsData()
     {
         return [
             [
@@ -129,5 +130,33 @@ class HelperTest extends TestCase
         $this->expectException(ReflectionException::class);
         $this->expectExceptionMessage('Internal error: Failed to retrieve the default value');
         Helper::parseParams($reflection->getParameters(), $array);
+    }
+
+    public function testExplicitNullOverridesTheDefault(): void
+    {
+        $function = new ReflectionFunction(static fn ($value = 'default') => $value);
+        $parameters = $function->getParameters();
+        self::assertSame(['default'], Helper::parseParams($parameters, []));
+        self::assertSame([null], Helper::parseParams($parameters, ['value' => null]));
+    }
+
+    /**
+     * @dataProvider invalidParameterLists
+     */
+    public function testInvalidReflectionParameter(array $parameters, string $invalid): void
+    {
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessage("Parameter $invalid is not an instance of ReflectionParameter.");
+        Helper::parseParams($parameters, []);
+    }
+
+    public static function invalidParameterLists(): array
+    {
+        $optional = new ReflectionFunction(static fn ($value = null) => $value);
+
+        return [
+            'first entry' => [['invalid'], 'invalid'],
+            'after a valid entry' => [[$optional->getParameters()[0], 42], '42'],
+        ];
     }
 }

@@ -65,9 +65,13 @@ class FunctionInvokerTraitTest extends TestCase
      *
      * @return array
      */
-    public function provideTestInvokeFunctionData()
+    public static function provideTestInvokeFunctionData()
     {
         return [
+            'numeric entries do not override names or defaults' => [
+                ['ignored', 'argB' => 'valB', 'argA' => 'valA', 2 => 'ignored'],
+                ['argA' => 'valA', 'argB' => 'valB', 'argC' => null],
+            ],
             [
                 ['argA' => 'valA', 'argB' => 'valB', 'argC' => 'valC'],
                 ['argA' => 'valA', 'argB' => 'valB', 'argC' => 'valC'],
@@ -153,5 +157,11 @@ class FunctionInvokerTraitTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Failed to invoke function "BrightNucleus\Invoker\Tests\dumpFunction".');
         $this->invokeFunction('BrightNucleus\Invoker\Tests\dumpFunction', $array);
+    }
+
+    public function testPositionalValuesDoNotSupplyRequiredArguments(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->invokeFunction('BrightNucleus\Invoker\Tests\dumpFunction', ['a', 'b']);
     }
 }

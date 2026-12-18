@@ -57,7 +57,7 @@ trait InstantiatorTrait
         } catch (Exception $exception) {
             throw new InvalidArgumentException(
                 sprintf(
-                    _('Failed to instantiate class "%1$s". Reason: %2$s'),
+                    Message::gettext('Failed to instantiate class "%1$s". Reason: %2$s'),
                     $class,
                     $exception->getMessage()
                 )

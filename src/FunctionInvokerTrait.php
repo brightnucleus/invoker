@@ -41,7 +41,9 @@ trait FunctionInvokerTrait
     {
 
         if (! $function || ! is_string($function) || '' === $function) {
-            throw new InvalidArgumentException(_('Missing valid function to invoke.'));
+            throw new InvalidArgumentException(
+                Message::gettext('Missing valid function to invoke.')
+            );
         }
 
         try {
@@ -55,7 +57,7 @@ trait FunctionInvokerTrait
         } catch (Exception $exception) {
             throw new InvalidArgumentException(
                 sprintf(
-                    _('Failed to invoke function "%1$s". Reason: %2$s'),
+                    Message::gettext('Failed to invoke function "%1$s". Reason: %2$s'),
                     $function,
                     $exception->getMessage()
                 )
