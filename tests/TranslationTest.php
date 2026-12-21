@@ -27,6 +27,7 @@ final class TranslationTest extends TestCase
         return [
             ['fallback', 'Failed to invoke method "fail" of class "Example". Reason: failure'],
             ['translated', 'failure (Example::fail)'],
+            ['late', "Global: Missing valid function to invoke.\nfailure (Example::fail)"],
         ];
     }
 }

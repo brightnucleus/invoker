@@ -17,10 +17,11 @@ final class Message
 {
     public static function gettext(string $message): string
     {
-        if (function_exists(__NAMESPACE__ . '\_') || function_exists('_')) {
-            return _($message);
+        // An unqualified call can cache the global alias before an application loads its translator.
+        if (function_exists(__NAMESPACE__ . '\_')) {
+            return namespace\_($message);
         }
 
-        return $message;
+        return function_exists('_') ? \_($message) : $message;
     }
 }

@@ -10,11 +10,8 @@ if (function_exists('_')) {
     throw new \RuntimeException('Expected the global gettext alias to be disabled.');
 }
 
-if (($_SERVER['argv'][1] ?? '') === 'translated') {
-    require __DIR__ . '/translator.php';
-}
-
 $invoker = new class {
+    use FunctionInvokerTrait;
     use MethodInvokerTrait;
 
     public function run(): void
@@ -27,6 +24,20 @@ $invoker = new class {
         throw new \RuntimeException('failure');
     }
 };
+
+$mode = $_SERVER['argv'][1] ?? '';
+if ($mode === 'late') {
+    require __DIR__ . '/global-translator.php';
+    try {
+        $invoker->invokeFunction('');
+    } catch (InvalidArgumentException $exception) {
+        echo $exception->getMessage(), "\n";
+    }
+}
+
+if ($mode === 'translated' || $mode === 'late') {
+    require __DIR__ . '/translator.php';
+}
 
 try {
     $invoker->run();
